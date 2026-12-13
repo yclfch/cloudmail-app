@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CloudMail</string>
+    <string name="setup_hint">请填写你自己部署的 cloud-mail 服务地址（maillab/cloud-mail 项目的访问域名），客户端将加载该站点收发邮件。</string>
+    <string name="setup_input_hint">例如：https://mail.example.com</string>
+    <string name="setup_confirm">进入邮箱</string>
+    <string name="setup_empty">请先填写服务地址</string>
+    <string name="setup_invalid">地址格式不正确，请检查后重试</string>
+    <string name="error_title">无法连接到邮箱服务</string>
+    <string name="error_message">请检查网络连接，或确认填写的 cloud-mail 服务地址是否正确、服务是否在线。</string>
+    <string name="retry">重试</string>
+    <string name="change_server">更换服务地址</string>
+    <string name="download_started">开始下载：%1$s</string>
+    <string name="download_failed">下载失败，请稍后重试</string>
+    <string name="no_browser">未找到可用的浏览器</string>
+</resources>

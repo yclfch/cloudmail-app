@@ -25,8 +25,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 配置 Android SDK
-        uses: android-actions/setup-android@v3
+      # 不使用 android-actions/setup-android@v3：
+      # 该版本默认安装已被 Google 下架的 'tools' 包，导致
+      # "Failed to find package 'tools'" / sdkmanager exit code 1。
+      # GitHub ubuntu 运行器已预装 Android SDK（$ANDROID_HOME），直接补装所需组件即可。
+      - name: 安装 Android SDK 组件
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          echo "使用 sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: 配置 Gradle
         uses: gradle/actions/setup-gradle@v4
